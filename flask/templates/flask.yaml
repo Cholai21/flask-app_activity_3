@@ -1,0 +1,73 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ .Values.flaskApp.namespace }}
+
+---
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: {{ .Values.flaskApp.namespace }}
+data:
+  PGDB_HOST: "{{ .Values.flaskApp.env.PGDB_HOST }}"
+  PGDB_USER: "{{ .Values.flaskApp.env.PGDB_USER }}"
+  PGDB_NAME: "{{ .Values.flaskApp.env.PGDB_NAME }}"
+  REDIS_HOST: "{{ .Values.flaskApp.env.REDIS_HOST }}"
+
+---
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-secret
+  namespace: {{ .Values.flaskApp.namespace }}
+type: Opaque
+stringData:
+  PGDB_PASSWORD: "{{ .Values.secrets.postgresPassword }}"
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-app
+  namespace: {{ .Values.flaskApp.namespace }}
+spec:
+  replicas: {{ .Values.flaskApp.replicaCount }}
+  selector:
+    matchLabels:
+      app: flask
+  template:
+    metadata:
+      labels:
+        app: flask
+    spec:
+      containers:
+        - name: flask
+          image: "{{ .Values.flaskApp.image.repository }}"
+          ports:
+            - containerPort: {{ .Values.flaskApp.service.port }}
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: app-secret
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: flask-service
+  namespace: {{ .Values.flaskApp.namespace }}
+spec:
+  selector:
+    app: flask
+  type: {{ .Values.flaskApp.service.type }}
+  ports:
+    - protocol: TCP
+      port: {{ .Values.flaskApp.service.port }}
+      targetPort: {{ .Values.flaskApp.service.port }}
+      nodePort: {{ .Values.flaskApp.service.nodePort }}

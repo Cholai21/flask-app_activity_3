@@ -1,0 +1,22 @@
+---
+releases:
+  - name: flask
+    namespace: app
+    chart: ./flask
+    installed: true
+    values:
+      - ./flask/values.yaml
+
+  - name: redis
+    namespace: redis
+    chart: ./redis
+    installed: true
+    values:
+      - ./redis/values.yaml
+
+  - name: db
+    namespace: db
+    chart: ./db
+    installed: true
+    values:
+      - ./db/values.yaml

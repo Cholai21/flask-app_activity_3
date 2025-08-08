@@ -1,0 +1,22 @@
+{
+    "apiVersion": "v1",
+    "kind": "Namespace",
+    "metadata": {
+        "creationTimestamp": "2025-08-08T00:09:53Z",
+        "labels": {
+            "kubernetes.io/metadata.name": "app",
+            "name": "app"
+        },
+        "name": "app",
+        "resourceVersion": "4809",
+        "uid": "b21adbd6-8e5e-4b4a-9190-39a021aeb9f4"
+    },
+    "spec": {
+        "finalizers": [
+            "kubernetes"
+        ]
+    },
+    "status": {
+        "phase": "Active"
+    }
+}
