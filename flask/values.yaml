@@ -1,6 +1,6 @@
 flaskApp:
   name: app
-  replicaCount: 3
+  replicaCount: 1
   image:
     repository: jinitus/flask-app
   namespace: app
